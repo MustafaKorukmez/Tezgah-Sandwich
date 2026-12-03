@@ -54,6 +54,16 @@
             font-weight: 600;
         }
         .header .intro { margin-top: 14px; color: var(--muted); font-size: 0.92rem; }
+        .location {
+            display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+            margin-top: 14px; padding: 8px 14px;
+            background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
+            color: var(--ink); text-decoration: none; font-size: 0.85rem;
+            transition: border-color .15s;
+        }
+        .location:hover { border-color: var(--accent); }
+        .location svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+        .location b { color: var(--accent); font-weight: 600; }
 
         /* Kartlar */
         .card {
@@ -410,6 +420,11 @@
         <h1>TEZGAH</h1>
         <div class="sub">Sandwich</div>
         <p class="intro">Siparişini oluştur, tek tıkla WhatsApp'tan gönder.</p>
+        <a class="location" href="https://www.google.com/maps/search/?api=1&query=Biga%20Konaklar%C4%B1%20Kafeler%20Soka%C4%9F%C4%B1%20Biga%20%C3%87anakkale" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <span>Biga Konakları, Kafeler Sokağı</span>
+            <b>Haritada aç</b>
+        </a>
     </header>
 
     <!-- 1. Bilgiler -->
@@ -467,6 +482,7 @@
         <div class="group-label">Sürmelik & Mezeler</div>
         <div class="chips">
             <label class="chip"><input type="checkbox" value="Zeytin ezmesi" class="ingredient"><span>Zeytin ezmesi</span></label>
+            <label class="chip"><input type="checkbox" value="Dilim zeytin" class="ingredient"><span>Dilim zeytin</span></label>
             <label class="chip"><input type="checkbox" value="Acılı salça" class="ingredient"><span>Acılı salça</span></label>
             <label class="chip"><input type="checkbox" value="Tatlı salça" class="ingredient"><span>Tatlı salça</span></label>
             <label class="chip"><input type="checkbox" value="Acuka" class="ingredient"><span>Acuka</span></label>
@@ -718,7 +734,7 @@
             </label>
             <label class="choice-option">
                 <input type="radio" name="delivery" value="Adrese Teslim">
-                <span class="box">Adrese Teslim<small>Eve / işyerine · +50 ₺</small></span>
+                <span class="box">Adrese Teslim<small>Eve / işyerine · +50 ₺<br>600 ₺ ve üzeri ücretsiz</small></span>
             </label>
             <label class="choice-option wide">
                 <input type="radio" name="delivery" value="Masaya Servis">
@@ -966,6 +982,17 @@
         document.getElementById(boxId).classList.toggle('hidden', items.length === 0);
     }
 
+    // Adrese teslim: 50 ₺, ürün tutarı 600 ₺ ve üzeriyse ücretsiz
+    const DELIVERY_FEE = 50;
+    const FREE_DELIVERY_FROM = 600;
+    let lastFee = 0;
+
+    function deliveryFee(subtotal) {
+        let isDelivery = document.querySelector('input[name="delivery"]:checked').value === 'Adrese Teslim';
+        lastFee = (!isDelivery || subtotal === 0 || subtotal >= FREE_DELIVERY_FROM) ? 0 : DELIVERY_FEE;
+        return lastFee;
+    }
+
     function calculateTotal() {
         let total = 0;
 
@@ -981,7 +1008,7 @@
         });
 
         // Teslimat ücreti sadece sepette ürün varken eklenir
-        if(total > 0 && document.querySelector('input[name="delivery"]:checked').value === 'Adrese Teslim') total += 50;
+        total += deliveryFee(total);
 
         document.getElementById('totalPriceDisplay').innerText = total + " ₺";
         renderSheet(total);
@@ -1067,7 +1094,10 @@
         } else if(document.querySelector('input[name="delivery"]:checked').value === 'Adrese Teslim') {
             let fee = document.createElement('div');
             fee.className = 'sheet-fee';
-            fee.innerHTML = '<span>Adrese teslim</span><span>+50 ₺</span>';
+            let subtotal = total - lastFee;
+            fee.innerHTML = lastFee > 0
+                ? `<span>Adrese teslim<br><small>${FREE_DELIVERY_FROM - subtotal} ₺ daha ekle, teslimat ücretsiz olsun</small></span><span>+${lastFee} ₺</span>`
+                : '<span>Adrese teslim</span><span>Ücretsiz</span>';
             body.appendChild(fee);
         }
 
@@ -1191,7 +1221,8 @@
 
         let message = `*YENİ SİPARİŞ*\n*Müşteri:* ${name}\n`;
         if(phoneNo !== "") message += `*Telefon:* ${phoneNo}\n`;
-        message += `*Teslimat:* ${delivery}${isDelivery ? ' (+50 ₺)' : ''}\n`;
+        calculateTotal(); // lastFee güncel olsun
+        message += `*Teslimat:* ${delivery}${isDelivery ? (lastFee > 0 ? ` (+${lastFee} ₺)` : ' (ücretsiz)') : ''}\n`;
         if(isDelivery) message += `*Adres:* ${address}\n`;        let paymentText = payment === 'IBAN / Havale' ? payment : `${payment} (teslimatta)`;
         message += `*Ödeme:* ${paymentText}\n\n`;
 
