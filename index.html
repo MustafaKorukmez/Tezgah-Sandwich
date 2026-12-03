@@ -734,7 +734,7 @@
             </label>
             <label class="choice-option">
                 <input type="radio" name="delivery" value="Adrese Teslim">
-                <span class="box">Adrese Teslim<small>Eve / işyerine · +50 ₺<br>600 ₺ ve üzeri ücretsiz</small></span>
+                <span class="box">Adrese Teslim<small>Eve / işyerine · +50 ₺<br>650 ₺ ve üzeri ücretsiz</small></span>
             </label>
             <label class="choice-option wide">
                 <input type="radio" name="delivery" value="Masaya Servis">
@@ -982,9 +982,9 @@
         document.getElementById(boxId).classList.toggle('hidden', items.length === 0);
     }
 
-    // Adrese teslim: 50 ₺, ürün tutarı 600 ₺ ve üzeriyse ücretsiz
+    // Adrese teslim: 50 ₺, ürün tutarı 650 ₺ ve üzeriyse ücretsiz
     const DELIVERY_FEE = 50;
-    const FREE_DELIVERY_FROM = 600;
+    const FREE_DELIVERY_FROM = 650;
     let lastFee = 0;
 
     function deliveryFee(subtotal) {
