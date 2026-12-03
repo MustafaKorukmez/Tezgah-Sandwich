@@ -3,20 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#F7F4EF">
+    <meta name="theme-color" content="#F6F0E7">
     <title>Tezgah Sandwich - Sipariş Ver</title>
+    <meta name="description" content="Biga Konakları, Kafeler Sokağı'nda Tezgah Sandwich. Kendi sandviçini yarat, fırsat menülerini kaçırma, siparişini WhatsApp'tan tek tıkla ver.">
+    <link rel="canonical" href="https://tezgahsandwich.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tezgah Sandwich">
+    <meta property="og:title" content="Tezgah Sandwich · Sipariş Ver">
+    <meta property="og:description" content="Kendi sandviçini yarat, fırsat menülerini kaçırma, siparişini WhatsApp'tan tek tıkla ver.">
+    <meta property="og:url" content="https://tezgahsandwich.com/">
+    <meta property="og:image" content="https://tezgahsandwich.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23762C19'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23F6F0E7'%3ET%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Renkler: Sanzo Wada, A Dictionary of Color Combinations, No. 275
+           Etruscan Red #C55347 · Madder Brown #762C19 · Taupe Brown #7A4456 · Ecru #C2AE93 (açık tonları) */
         :root {
-            --bg: #F7F4EF;
+            --bg: #F6F0E7;
             --card: #FFFFFF;
-            --ink: #22201C;
-            --muted: #8A847B;
-            --line: #ECE7E0;
-            --accent: #B5533A;
-            --accent-soft: #F7ECE7;
+            --ink: #762C19;
+            --muted: #7A4456;
+            --line: #E8DFD2;
+            --accent: #C55347;
+            --accent-soft: #F8E9E6;
             --wa: #1FAF5A;
             --wa-dark: #179A4D;
             --error: #C0392B;
@@ -37,33 +52,47 @@
         .wrap { max-width: 560px; margin: 0 auto; }
 
         /* Başlık */
-        .header { text-align: center; padding: 40px 0 28px; }
+        .header {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            padding: 20px 0 12px;
+        }
         .header h1 {
             font-family: 'Fraunces', Georgia, serif;
             font-weight: 600;
-            font-size: 2.4rem;
-            letter-spacing: 6px;
+            font-size: 1.7rem;
+            letter-spacing: 4px;
             line-height: 1;
         }
         .header .sub {
-            margin-top: 8px;
-            font-size: 0.75rem;
-            letter-spacing: 4px;
+            margin-top: 5px;
+            font-size: 0.62rem;
+            letter-spacing: 3.5px;
             text-transform: uppercase;
             color: var(--accent);
             font-weight: 600;
         }
-        .header .intro { margin-top: 14px; color: var(--muted); font-size: 0.92rem; }
         .location {
-            display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
-            margin-top: 14px; padding: 8px 14px;
-            background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
-            color: var(--ink); text-decoration: none; font-size: 0.85rem;
+            display: flex; align-items: center; gap: 8px;
+            padding: 7px 12px 7px 9px;
+            background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+            color: var(--ink); text-decoration: none; font-size: 0.76rem; line-height: 1.25;
             transition: border-color .15s;
         }
         .location:hover { border-color: var(--accent); }
-        .location svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
-        .location b { color: var(--accent); font-weight: 600; }
+        .location svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+        .location span { display: block; white-space: nowrap; }
+        @media (max-width: 360px) { .location span { white-space: normal; } }
+        @media (max-width: 420px) {
+            .header h1 { font-size: 1.45rem; letter-spacing: 3px; }
+            .location { font-size: 0.75rem; padding: 6px 10px 6px 8px; gap: 6px; }
+            .location svg { width: 16px; height: 16px; }
+            .menu-item { gap: 10px; padding: 10px; }
+            .menu-pic { width: 44px; height: 44px; font-size: 1.05rem; letter-spacing: -5px; padding-right: 5px; border-radius: 10px; }
+            .menu-info .item-name { font-size: 0.9rem; }
+            .menu-info .item-desc { font-size: 0.78rem; }
+            .menu-price b { font-size: 0.98rem; }
+        }
+        .location b { display: block; color: var(--accent); font-weight: 600; }
 
         /* Kartlar */
         .card {
@@ -71,7 +100,7 @@
             border-radius: var(--radius);
             padding: 22px 20px;
             margin-bottom: 14px;
-            box-shadow: 0 1px 2px rgba(34, 32, 28, 0.04), 0 4px 16px rgba(34, 32, 28, 0.04);
+            box-shadow: 0 1px 2px rgba(118, 44, 25, 0.04), 0 4px 16px rgba(118, 44, 25, 0.04);
         }
         .card-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
         .step {
@@ -88,7 +117,7 @@
         .card-head p { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
 
         .group-label {
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             font-weight: 600;
             letter-spacing: 1.2px;
             text-transform: uppercase;
@@ -105,7 +134,7 @@
             padding: 13px 14px;
             border: 1.5px solid var(--line);
             border-radius: 10px;
-            background: #FDFCFA;
+            background: #FCF9F5;
             font-size: 1rem;
             outline: none;
             transition: border-color .15s, background .15s;
@@ -169,7 +198,7 @@
         .chip span small { color: var(--accent); font-weight: 600; font-size: 0.75rem; }
         .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
         .chip input:checked + span::before { content: "✓"; color: #fff; }
-        .chip input:checked + span small { color: #F2B8A6; }
+        .chip input:checked + span small { color: #F3C4BC; }
         .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 
         /* Sandviç özeti */
@@ -198,7 +227,7 @@
             cursor: pointer;
             transition: background .15s, transform .1s;
         }
-        .add-btn:hover { background: #9E4630; }
+        .add-btn:hover { background: #A9443A; }
         .add-btn:active { transform: scale(0.98); }
         .add-btn.done { background: var(--ink); }
         .cart { margin-top: 6px; }
@@ -253,7 +282,7 @@
 
         .qty-controls { display: flex; align-items: center; gap: 4px; }
         .qty-btn {
-            width: 34px; height: 34px;
+            width: 40px; height: 40px;
             border-radius: 50%;
             border: 1.5px solid var(--line);
             background: #fff;
@@ -346,7 +375,7 @@
         .order-btn svg { width: 20px; height: 20px; flex: none; }
 
         .order-btn.dark { background: var(--ink); }
-        .order-btn.dark:hover { background: #000; }
+        .order-btn.dark:hover { background: #5A2112; }
         .order-btn:disabled { opacity: .45; cursor: not-allowed; }
         .bar-summary { border: none; background: none; padding: 0; text-align: left; cursor: pointer; }
         .badge {
@@ -361,7 +390,7 @@
         /* Sepet paneli */
         .sheet-overlay {
             position: fixed; inset: 0; z-index: 200;
-            background: rgba(34, 32, 28, 0.45);
+            background: rgba(48, 24, 16, 0.5);
             opacity: 0; pointer-events: none; transition: opacity .25s;
         }
         .sheet {
@@ -381,7 +410,83 @@
             display: flex; justify-content: space-between; align-items: center;
             padding: 18px 20px 14px; border-bottom: 1px solid var(--line);
         }
-        .sheet-head h2 { font-size: 1.15rem; font-weight: 700; }
+        .sheet-head h2 { font-size: 1.15rem; font-weight: 700; flex: 1; }
+        .sheet-back {
+            display: none; width: 34px; height: 34px; margin-right: 8px; border-radius: 50%;
+            border: none; background: var(--bg); cursor: pointer; font-size: 1.3rem; line-height: 1;
+        }
+        /* Sepet paneli iki adım: 1) ürünler  2) bilgiler, teslimat, ödeme */
+        .sheet-body.checkout, #sendBtn { display: none; }
+        body.sheet-step2 #sheetBody, body.sheet-step2 #nextBtn { display: none; }
+        body.sheet-step2 .sheet-body.checkout { display: block; }
+        body.sheet-step2 #sendBtn { display: flex; }
+        body.sheet-step2 .sheet-back { display: inline-grid; place-items: center; }
+        .co-block { padding: 18px 0; border-bottom: 1px solid var(--line); }
+        .co-block:last-child { border-bottom: none; }
+        .co-title { font-size: 0.98rem; font-weight: 600; margin-bottom: 12px; }
+
+        /* Sabit kategori çubuğu */
+        .cat-nav {
+            position: sticky; top: 0; z-index: 50;
+            display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+            margin: 0 -16px 14px; padding: 10px 16px;
+            background: var(--bg);
+            box-shadow: 0 1px 0 var(--line);
+        }
+        .cat-nav::-webkit-scrollbar { display: none; }
+        /* Sağda devamı olduğunu gösteren solma, sona gelince kalkar */
+        .cat-nav:not(.at-end) {
+            -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+            mask-image: linear-gradient(to right, #000 82%, transparent);
+        }
+        .cat-nav a {
+            flex: none; display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 13px 7px 10px; border-radius: 999px;
+            background: var(--card); border: 1.5px solid var(--line);
+            color: var(--ink); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: background .15s, border-color .15s, color .15s;
+        }
+        .cat-nav a i { font-style: normal; font-size: 1rem; line-height: 1; }
+        .cat-nav a.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+        .tab-count {
+            font-style: normal; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+            background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700;
+            display: inline-grid; place-items: center;
+        }
+        .tab-count[hidden] { display: none; }
+        .tab-hidden { display: none; }
+        .card:not(.tab-hidden) { animation: tabIn .22s ease; }
+        @keyframes tabIn { from { opacity: 0; transform: translateY(6px); } }
+        .card-head + .sausage-types, .card-head + .sweet-chips { margin-top: 0; }
+        .menu-item[data-tab] { cursor: pointer; }
+        .menu-item[data-tab]:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(197, 83, 71, 0.10); }
+
+        /* Sandviç oluşturucu: özet ve Ekle butonu ekranın altında sabit kalır */
+        .builder-bar {
+            position: sticky; bottom: calc(var(--bar-h, 84px) + 8px); z-index: 20;
+            margin: 22px -8px 0; padding: 10px 10px 10px 14px;
+            display: flex; align-items: center; gap: 12px;
+            background: var(--ink); color: #fff; border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(118, 44, 25, 0.22);
+        }
+        .builder-bar .bb-text { flex: 1; min-width: 0; }
+        .builder-bar .bb-title { font-size: 0.78rem; color: #E4D6C6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .builder-bar .bb-price { font-size: 1.1rem; font-weight: 700; }
+        .builder-bar .add-btn { width: auto; flex: none; margin: 0; padding: 12px 16px; font-size: 0.92rem; }
+        .builder-bar .add-btn.done { background: var(--wa); }
+
+        /* Sepete eklendi bildirimi */
+        .toast {
+            position: fixed; left: 50%; top: calc(64px + env(safe-area-inset-top)); z-index: 150;
+            transform: translate(-50%, -12px); opacity: 0; pointer-events: none;
+            padding: 10px 16px; border-radius: 999px;
+            background: var(--wa); color: #fff; font-size: 0.88rem; font-weight: 600; white-space: nowrap;
+            box-shadow: 0 6px 20px rgba(31, 175, 90, 0.3);
+            transition: opacity .2s, transform .2s;
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .order-btn.shake { animation: shake .4s ease; }
+        @keyframes shake { 25% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } 75% { transform: rotate(-2deg); } }
         .sheet-close {
             width: 34px; height: 34px; border-radius: 50%;
             border: none; background: var(--bg); cursor: pointer; font-size: 0.9rem;
@@ -396,6 +501,34 @@
         .sheet-row .sr-desc { font-size: 0.83rem; color: var(--muted); margin-top: 2px; }
         .sheet-row .sr-price { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-top: 4px; }
         .sheet-row .sr-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+        /* Fırsat menüleri */
+        .menu-list { display: grid; gap: 10px; }
+        .menu-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px; border: 1.5px solid var(--line); border-radius: 14px;
+            background: var(--card);
+            transition: border-color .15s, transform .1s, box-shadow .15s;
+        }
+        .menu-item:active { transform: scale(0.99); }
+        .menu-pic {
+            flex: none; width: 56px; height: 56px; border-radius: 12px;
+            background: var(--accent-soft);
+            display: grid; place-items: center;
+            font-size: 1.35rem; letter-spacing: -6px; padding-right: 6px;
+        }
+        .menu-info { flex: 1; min-width: 0; }
+        .menu-info .item-name { display: block; font-weight: 600; }
+        .menu-price { flex: none; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+        .menu-price s { font-size: 0.78rem; color: var(--muted); }
+        .menu-price b { font-size: 1.05rem; color: var(--ink); line-height: 1.2; }
+        .menu-price .save {
+            margin-top: 4px; padding: 2px 7px; border-radius: 999px;
+            background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+        }
+        .menu-item.on { border-color: var(--accent); background: var(--accent-soft); }
+        .menu-item.on .menu-pic { background: #fff; }
+        .menu-note { font-size: 0.8rem; color: var(--muted); margin-top: 14px; line-height: 1.4; }
+        .sheet-discount { display: flex; justify-content: space-between; padding: 10px 0 0; font-size: 0.9rem; color: var(--accent); }
         .sheet-fee { display: flex; justify-content: space-between; padding: 14px 0 0; font-size: 0.9rem; color: var(--muted); }
         .sheet-empty { text-align: center; color: var(--muted); padding: 36px 0 28px; font-size: 0.95rem; }
         .sheet-foot {
@@ -407,6 +540,67 @@
         .sheet-total b { font-size: 1.4rem; letter-spacing: -0.5px; }
         .sheet-foot .order-btn { width: 100%; justify-content: center; }
 
+        /* Açık / kapalı durumu */
+        .open-status { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 0.75rem; color: var(--muted); }
+        .open-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--wa); }
+        .open-status.closed::before { background: var(--error); }
+        .open-status b { color: var(--ink); font-weight: 600; }
+        .open-status:empty { display: none; }
+
+        /* Ücretsiz teslimat ilerlemesi (alt çubuğun üstünde) */
+        .free-bar { max-width: 560px; margin: -4px auto 10px; }
+        .free-text { font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
+        .free-text b { color: var(--ink); }
+        .free-bar.done .free-text { color: var(--wa-dark); font-weight: 600; }
+        .free-track { height: 5px; border-radius: 999px; background: var(--line); overflow: hidden; }
+        .free-track i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .35s ease; }
+        .free-bar.done .free-track i { background: var(--wa); }
+
+        /* Menü önerisi */
+        .nudge {
+            position: fixed; left: 50%; top: calc(62px + env(safe-area-inset-top)); z-index: 160;
+            width: min(528px, calc(100% - 24px));
+            transform: translate(-50%, -14px); opacity: 0; pointer-events: none;
+            display: grid; grid-template-columns: 1fr auto; gap: 10px 8px; align-items: start;
+            padding: 12px 12px 12px 14px; border-radius: 14px;
+            background: var(--ink); color: #fff;
+            box-shadow: 0 10px 28px rgba(118, 44, 25, 0.28);
+            transition: opacity .22s, transform .22s;
+        }
+        .nudge.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+        .nudge-text { font-size: 0.88rem; line-height: 1.4; }
+        .nudge-text small { display: block; color: #E4D6C6; font-size: 0.8rem; margin-top: 2px; }
+        .nudge-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+        .nudge-actions:empty { display: none; }
+        .nudge-actions button {
+            border: none; border-radius: 999px; padding: 9px 14px; min-height: 40px;
+            background: var(--accent); color: #fff; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+        }
+        .nudge-x {
+            grid-column: 2; grid-row: 1; width: 32px; height: 32px; border-radius: 50%;
+            border: none; background: rgba(255, 255, 255, 0.14); color: #fff; cursor: pointer;
+        }
+
+        /* Sipariş gönderildi ekranı */
+        .sheet-body.sent-body { display: none; text-align: center; padding: 28px 24px calc(24px + env(safe-area-inset-bottom)); }
+        body.sheet-done #sheetBody, body.sheet-done #checkoutBody, body.sheet-done .sheet-foot, body.sheet-done .sheet-back { display: none !important; }
+        body.sheet-done .sheet-body.sent-body { display: block; }
+        .sent-check {
+            width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%;
+            background: var(--wa); color: #fff; font-size: 2rem; font-weight: 700;
+            display: grid; place-items: center; animation: bump .4s ease;
+        }
+        .sent-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
+        .sent-body p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+        .sent-body p b { color: var(--ink); }
+        .sent-summary { margin: 16px 0 18px; padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: 0.88rem; text-align: left; }
+        .sent-summary div { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+        .sent-body .order-btn { width: 100%; justify-content: center; }
+        .sent-new {
+            width: 100%; margin-top: 10px; padding: 13px; border-radius: 12px;
+            border: 1.5px solid var(--line); background: var(--card); font-weight: 600; cursor: pointer;
+        }
+
         @media (max-width: 380px) {
             .order-btn { padding: 13px 16px; font-size: 0.9rem; }
             .bread-option .box { padding: 12px; }
@@ -417,44 +611,79 @@
 
 <div class="wrap">
     <header class="header">
-        <h1>TEZGAH</h1>
-        <div class="sub">Sandwich</div>
-        <p class="intro">Siparişini oluştur, tek tıkla WhatsApp'tan gönder.</p>
+        <div>
+            <h1>TEZGAH</h1>
+            <div class="sub">Sandwich</div>
+            <div class="open-status" id="openStatus"></div>
+        </div>
         <a class="location" href="https://maps.app.goo.gl/vgDYzBeQQ1Lrz9XX8" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-            <span>Biga Konakları, Kafeler Sokağı</span>
-            <b>Haritada aç</b>
+            <div><span>Kafeler Sk., Biga Konakları</span>
+                <b>Haritada aç ›</b></div>
         </a>
     </header>
 
-    <!-- 1. Bilgiler -->
-    <section class="card">
+    <nav class="cat-nav" id="catNav" aria-label="Kategoriler" role="tablist">
+        <a href="#sec-menu"><i>🔥</i>Menüler<em class="tab-count" hidden></em></a>
+        <a href="#sec-yarat"><i>🥪</i>Sandviç Yap<em class="tab-count" hidden></em></a>
+        <a href="#sec-hazir"><i>🥖</i>Hazır<em class="tab-count" hidden></em></a>
+        <a href="#sec-sosisli"><i>🌭</i>Sosisli<em class="tab-count" hidden></em></a>
+        <a href="#sec-tatli"><i>🍯</i>Tatlı<em class="tab-count" hidden></em></a>
+        <a href="#sec-icecek"><i>🥤</i>İçecek<em class="tab-count" hidden></em></a>
+    </nav>
+
+    <section class="card" id="sec-menu">
         <div class="card-head">
-            <div class="step">1</div>
-            <div><h2>Bilgileriniz</h2></div>
+            <div>
+                <h2>Fırsat Menüleri</h2>
+                <p>Menüye dokun, ürünlerini seç. İndirim sepette kendiliğinden uygulanır.</p>
+            </div>
         </div>
-        <label class="field-label" for="customerName">Adınız Soyadınız *</label>
-        <input type="text" id="customerName" class="form-control" placeholder="Sipariş kime ait?" autocomplete="name" required>
-        <div class="error-msg" id="nameError">Sipariş verebilmek için lütfen adınızı yazın.</div>
-        <div class="sub-field">
-            <label class="field-label" for="customerPhone">Telefon <span id="phoneReq" class="hidden">*</span></label>
-            <input type="tel" id="customerPhone" class="form-control" placeholder="05xx xxx xx xx" autocomplete="tel" inputmode="tel">
-            <div class="error-msg" id="phoneError">Adrese teslimat için telefon numaranızı yazın.</div>
+        <div class="menu-list">
+            <div class="menu-item" data-menu="eksi" data-tab="sec-yarat" role="button" tabindex="0">
+                <span class="menu-pic">🥪🥤</span>
+                <div class="menu-info"><span class="item-name">Ekşi Mayalı Menü</span><span class="item-desc">Ekşi mayalı sandviç + kutu içecek</span></div>
+                <div class="menu-price"><s>340 ₺</s><b>320 ₺</b><span class="save">20 ₺ kazanç</span></div>
+            </div>
+            <div class="menu-item" data-menu="tam" data-tab="sec-yarat" role="button" tabindex="0">
+                <span class="menu-pic">🥪🥤</span>
+                <div class="menu-info"><span class="item-name">Tam Buğday Menü</span><span class="item-desc">Tam buğday sandviç + kutu içecek</span></div>
+                <div class="menu-price"><s>340 ₺</s><b>320 ₺</b><span class="save">20 ₺ kazanç</span></div>
+            </div>
+            <div class="menu-item" data-menu="baget" data-tab="sec-yarat" role="button" tabindex="0">
+                <span class="menu-pic">🥖🥖</span>
+                <div class="menu-info"><span class="item-name">2'li Baget Menü</span><span class="item-desc">2 baget sandviç + 2 kutu içecek</span></div>
+                <div class="menu-price"><s>600 ₺</s><b>580 ₺</b><span class="save">20 ₺ kazanç</span></div>
+            </div>
+            <div class="menu-item" data-menu="ton" data-tab="sec-hazir" role="button" tabindex="0">
+                <span class="menu-pic">🐟🥤</span>
+                <div class="menu-info"><span class="item-name">Ton Balıklı Menü</span><span class="item-desc">Ton balıklı sandviç + şişe kola</span></div>
+                <div class="menu-price"><s>360 ₺</s><b>350 ₺</b><span class="save">10 ₺ kazanç</span></div>
+            </div>
+            <div class="menu-item" data-menu="sosKola" data-tab="sec-sosisli" role="button" tabindex="0">
+                <span class="menu-pic">🌭🥤</span>
+                <div class="menu-info"><span class="item-name">4'lü Sosisli Menü</span><span class="item-desc">4 sosisli + 2 şişe kola</span></div>
+                <div class="menu-price"><s>500 ₺</s><b>480 ₺</b><span class="save">20 ₺ kazanç</span></div>
+            </div>
+            <div class="menu-item" data-menu="sosAyran" data-tab="sec-sosisli" role="button" tabindex="0">
+                <span class="menu-pic">🌭🥛</span>
+                <div class="menu-info"><span class="item-name">4'lü Sosisli Ayran Menü</span><span class="item-desc">4 sosisli + 2 büyük ayran</span></div>
+                <div class="menu-price"><s>470 ₺</s><b>450 ₺</b><span class="save">20 ₺ kazanç</span></div>
+            </div>
         </div>
-        <p class="saved-note hidden" id="savedNote">Bilgilerin bu cihazda kayıtlı. <button type="button" class="remove-btn" onclick="clearSavedInfo()">Bilgilerimi sil</button></p>
+        <p class="menu-note">Kutu içecek: Kola, Fanta veya Fuse Tea. Ücretli ekstra malzemeler (Cheddar, Dana jambon) menü fiyatına eklenir.</p>
     </section>
 
     <!-- 2. Kendi sandviçini yarat -->
-    <section class="card">
+    <section class="card" id="sec-yarat">
         <div class="card-head">
-            <div class="step">2</div>
             <div>
                 <h2>Kendi Sandviçini Yarat</h2>
                 <p>Ekmeğini seç, içine istediklerini ekle.</p>
             </div>
         </div>
 
-        <div class="group-label">Ekmek</div>
+        <div class="group-label">🍞 Ekmek</div>
         <div class="bread-options">
             <label class="bread-option">
                 <input type="radio" name="bread" value="Baget Ekmek" data-price="200" checked>
@@ -479,7 +708,7 @@
             </label>
         </div>
 
-        <div class="group-label">Sürmelik & Mezeler</div>
+        <div class="group-label">🫒 Sürmelik & Mezeler</div>
         <div class="chips">
             <label class="chip"><input type="checkbox" value="Zeytin ezmesi" class="ingredient"><span>Zeytin ezmesi</span></label>
             <label class="chip"><input type="checkbox" value="Dilim zeytin" class="ingredient"><span>Dilim zeytin</span></label>
@@ -491,7 +720,7 @@
             <label class="chip"><input type="checkbox" value="Tereyağ" class="ingredient"><span>Tereyağ</span></label>
         </div>
 
-        <div class="group-label">Peynir & Şarküteri</div>
+        <div class="group-label">🧀 Peynir & Şarküteri</div>
         <div class="chips">
             <label class="chip"><input type="checkbox" value="Kaşar" class="ingredient"><span>Kaşar</span></label>
             <label class="chip"><input type="checkbox" value="Ezine peyniri" class="ingredient"><span>Ezine peyniri</span></label>
@@ -505,7 +734,7 @@
             <label class="chip"><input type="checkbox" value="Dana Jambon" class="ingredient extra" data-price="20"><span>Dana jambon <small>+20 ₺</small></span></label>
         </div>
 
-        <div class="group-label">Sıcak Lezzetler</div>
+        <div class="group-label">🔥 Sıcak Lezzetler</div>
         <div class="chips">
             <label class="chip"><input type="checkbox" value="Kızartma Biber" class="ingredient"><span>Kızartma biber</span></label>
             <label class="chip"><input type="checkbox" value="Kızartma patlıcan" class="ingredient"><span>Kızartma patlıcan</span></label>
@@ -515,7 +744,7 @@
             <label class="chip"><input type="checkbox" value="Köz kırmızı biber" class="ingredient"><span>Köz kırmızı biber</span></label>
         </div>
 
-        <div class="group-label">Taze Yeşillikler</div>
+        <div class="group-label">🥬 Taze Yeşillikler</div>
         <div class="chips">
             <label class="chip"><input type="checkbox" value="Domates" class="ingredient"><span>Domates</span></label>
             <label class="chip"><input type="checkbox" value="Biber" class="ingredient"><span>Biber</span></label>
@@ -526,15 +755,14 @@
             <label class="chip"><input type="checkbox" value="Marul" class="ingredient"><span>Marul</span></label>
         </div>
 
-        <div class="summary">
-            <strong>Hazırladığın sandviç</strong>
-            <div class="summary-row">
-                <span id="sandwichSummary">Baget Ekmek · Sade</span>
-                <b id="sandwichPrice">200 ₺</b>
+        <div class="builder-bar">
+            <div class="bb-text">
+                <div class="bb-title" id="sandwichSummary">Baget Ekmek · Sade</div>
+                <div class="bb-price" id="sandwichPrice">200 ₺</div>
             </div>
+            <button type="button" class="add-btn" id="addSandwichBtn" onclick="addSandwich()">+ Sepete Ekle</button>
         </div>
-        <button type="button" class="add-btn" id="addSandwichBtn" onclick="addSandwich()">+ Bu Sandviçi Ekle</button>
-        <div class="error-msg" id="builderError">Seçtiğin sandviçi henüz eklemedin. "Bu Sandviçi Ekle"ye bas ya da seçimleri kaldır.</div>
+        <div class="error-msg" id="builderError">Seçtiğin sandviçi henüz eklemedin. "Sepete Ekle"ye bas ya da seçimleri kaldır.</div>
 
         <div id="cartBox" class="cart hidden">
             <div class="group-label">Sandviçlerin <span id="cartCount"></span></div>
@@ -544,12 +772,11 @@
     </section>
 
     <!-- 3. Klasik & tatlı sandviçler -->
-    <section class="card">
+    <section class="card" id="sec-hazir">
         <div class="card-head">
-            <div class="step">3</div>
             <div>
-                <h2>Klasik & Tatlı Sandviçler</h2>
-                <p>İstersen hazır sandviçlerden de ekle.</p>
+                <h2>Hazır Sandviçler</h2>
+                <p>Hazırladığımız sandviçlerden seç.</p>
             </div>
         </div>
         <div class="item-row">
@@ -584,9 +811,15 @@
                 <button type="button" class="qty-btn plus" onclick="changeQty('klasik', 1)" aria-label="Arttır">+</button>
             </div>
         </div>
-        <div class="sweet sausage">
-            <div class="item-name">Sosisli</div>
-            <span class="item-price">Çeşidini ve soslarını seç, istediğin kadar ekle</span>
+    </section>
+
+    <section class="card" id="sec-sosisli">
+        <div class="card-head">
+            <div>
+                <h2>Sosisli</h2>
+                <p>Çeşidini ve soslarını seç, istediğin kadar ekle.</p>
+            </div>
+        </div>
             <div class="bread-options sausage-types">
                 <label class="bread-option">
                     <input type="radio" name="sausage" value="Sosisli" data-price="95" checked>
@@ -610,10 +843,15 @@
                 <div class="group-label">Sosislilerin <span id="sausageCount"></span></div>
                 <div id="sausageList"></div>
             </div>
+    </section>
+
+    <section class="card" id="sec-tatli">
+        <div class="card-head">
+            <div>
+                <h2>Tatlı Sandviç</h2>
+                <p>150 ₺ · İçeriğini seç, istediğin kadar ekle.</p>
+            </div>
         </div>
-        <div class="sweet">
-            <div class="item-name">Tatlı Sandviç</div>
-            <span class="item-price">150 ₺ · içeriğini seç, istediğin kadar ekle</span>
             <div class="chips sweet-chips">
                 <label class="chip"><input type="checkbox" value="Nutella" class="sweet-opt"><span>Nutella</span></label>
                 <label class="chip"><input type="checkbox" value="Parçacıklı fındık ezmesi" class="sweet-opt"><span>Parçacıklı fındık ezmesi</span></label>
@@ -626,13 +864,11 @@
                 <div class="group-label">Tatlı sandviçlerin <span id="sweetCount"></span></div>
                 <div id="sweetList"></div>
             </div>
-        </div>
     </section>
 
     <!-- 4. İçecekler -->
-    <section class="card">
+    <section class="card" id="sec-icecek">
         <div class="card-head">
-            <div class="step">4</div>
             <div><h2>İçecekler</h2></div>
         </div>
         <div class="item-row">
@@ -709,79 +945,14 @@
         </div>
     </section>
 
-    <!-- 5. Not -->
-    <section class="card">
-        <div class="card-head">
-            <div class="step">5</div>
-            <div>
-                <h2>Sipariş Notu</h2>
-                <p>Özel isteklerin varsa yaz.</p>
-            </div>
-        </div>
-        <textarea id="orderNote" class="note-input" rows="3" placeholder="Örn: Domatessiz olsun, az acılı..."></textarea>
-    </section>
-
-    <!-- 6. Teslimat -->
-    <section class="card">
-        <div class="card-head">
-            <div class="step">6</div>
-            <div><h2>Teslimat</h2></div>
-        </div>
-        <div class="choice-options">
-            <label class="choice-option">
-                <input type="radio" name="delivery" value="Gel Al" checked>
-                <span class="box">Gel Al<small>Dükkandan teslim</small></span>
-            </label>
-            <label class="choice-option">
-                <input type="radio" name="delivery" value="Adrese Teslim">
-                <span class="box">Adrese Teslim<small>Eve / işyerine · +50 ₺<br>650 ₺ ve üzeri ücretsiz</small></span>
-            </label>
-            <label class="choice-option wide">
-                <input type="radio" name="delivery" value="Masaya Servis">
-                <span class="box">Masaya Servis<small>Dükkanda masana getirelim</small></span>
-            </label>
-        </div>
-        <div class="sub-field hidden" id="addressField">
-            <label class="field-label" for="customerAddress">Açık Adres *</label>
-            <textarea id="customerAddress" class="note-input" rows="3" placeholder="Mahalle, sokak, bina no, daire no, tarif..."></textarea>
-            <div class="error-msg" id="addressError">Adrese teslimat için lütfen adresinizi yazın.</div>
-        </div>
-    </section>
-
-    <!-- 7. Ödeme -->
-    <section class="card">
-        <div class="card-head">
-            <div class="step">7</div>
-            <div><h2>Ödeme</h2></div>
-        </div>
-        <div class="choice-options">
-            <label class="choice-option">
-                <input type="radio" name="payment" value="Nakit" checked>
-                <span class="box">Nakit<small>Teslimatta</small></span>
-            </label>
-            <label class="choice-option">
-                <input type="radio" name="payment" value="Kart">
-                <span class="box">Kart<small>Teslimatta</small></span>
-            </label>
-            <label class="choice-option wide">
-                <input type="radio" name="payment" value="IBAN / Havale">
-                <span class="box">IBAN / Havale<small>Önceden ödeme</small></span>
-            </label>
-        </div>
-        <div class="iban-box hidden" id="ibanBox">
-            <div class="holder">Hesap Sahibi<b>Automan Otomotiv İnşaat</b></div>
-            <div class="iban-row">
-                <div class="iban-num" id="ibanText" onclick="copyIban()" role="button" tabindex="0" title="Kopyalamak için dokunun">TR78 0020 5000 0988 6443 8000 01</div>
-                <button type="button" class="copy-btn" id="copyBtn" onclick="copyIban()">Kopyala</button>
-            </div>
-            <div class="iban-hint">Ödemeyi yaptıktan sonra dekontu WhatsApp'tan gönderin.</div>
-        </div>
-    </section>
-
-    <p class="footer-note">"Siparişi Gör"e basıp sepetini kontrol et, WhatsApp'tan tek tıkla gönder.</p>
+    <p class="footer-note">Üstteki kategorilerden ürünlerini seç, "Siparişi Gör"e bas; bilgilerini girip WhatsApp'tan gönder.</p>
 </div>
 
 <div class="bottom-bar">
+    <div class="free-bar hidden" id="freeBar">
+        <div class="free-text" id="freeText"></div>
+        <div class="free-track"><i id="freeFill"></i></div>
+    </div>
     <div class="wrap">
         <button type="button" class="bar-summary" onclick="openSheet()" aria-label="Sepeti göster">
             <div class="total-label">Sepetim · <span id="barCount">boş</span></div>
@@ -791,15 +962,96 @@
     </div>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="nudge" id="nudge" role="status" aria-live="polite">
+    <div class="nudge-text" id="nudgeText"></div>
+    <div class="nudge-actions" id="nudgeActions"></div>
+    <button type="button" class="nudge-x" onclick="hideNudge(true)" aria-label="Öneriyi kapat">✕</button>
+</div>
 <div class="sheet-overlay" id="sheetOverlay" onclick="closeSheet()"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-head">
+        <button type="button" class="sheet-back" onclick="backToCart()" aria-label="Sepete dön">‹</button>
         <h2 id="sheetTitle">Sepetim</h2>
         <button type="button" class="sheet-close" onclick="closeSheet()" aria-label="Kapat">✕</button>
     </div>
     <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-body checkout" id="checkoutBody">
+        <div class="co-block">
+            <h3 class="co-title">Bilgileriniz</h3>
+            <label class="field-label" for="customerName">Adınız Soyadınız *</label>
+            <input type="text" id="customerName" class="form-control" placeholder="Sipariş kime ait?" autocomplete="name" required>
+            <div class="error-msg" id="nameError">Sipariş verebilmek için lütfen adınızı yazın.</div>
+            <div class="sub-field">
+                <label class="field-label" for="customerPhone">Telefon <span id="phoneReq" class="hidden">*</span></label>
+                <input type="tel" id="customerPhone" class="form-control" placeholder="05xx xxx xx xx" autocomplete="tel" inputmode="tel">
+                <div class="error-msg" id="phoneError">Adrese teslimat için telefon numaranızı yazın.</div>
+            </div>
+            <p class="saved-note hidden" id="savedNote">Bilgilerin bu cihazda kayıtlı. <button type="button" class="remove-btn" onclick="clearSavedInfo()">Bilgilerimi sil</button></p>
+        </div>
+        <div class="co-block">
+            <h3 class="co-title">Sipariş Notu</h3>
+            <textarea id="orderNote" class="note-input" rows="3" placeholder="Örn: Domatessiz olsun, az acılı..."></textarea>
+        </div>
+        <div class="co-block">
+            <h3 class="co-title">Teslimat</h3>
+            <div class="choice-options">
+                <label class="choice-option">
+                    <input type="radio" name="delivery" value="Gel Al" checked>
+                    <span class="box">Gel Al<small>Dükkandan teslim · ~5 dk</small></span>
+                </label>
+                <label class="choice-option">
+                    <input type="radio" name="delivery" value="Adrese Teslim">
+                    <span class="box">Adrese Teslim<small>~15–20 dk · +50 ₺<br>650 ₺ ve üzeri ücretsiz</small></span>
+                </label>
+                <label class="choice-option wide">
+                    <input type="radio" name="delivery" value="Masaya Servis">
+                    <span class="box">Masaya Servis<small>Dükkanda masana getirelim · ~5 dk</small></span>
+                </label>
+            </div>
+            <div class="sub-field hidden" id="addressField">
+                <label class="field-label" for="customerAddress">Açık Adres *</label>
+                <textarea id="customerAddress" class="note-input" rows="3" placeholder="Mahalle, sokak, bina no, daire no, tarif..."></textarea>
+                <div class="error-msg" id="addressError">Adrese teslimat için lütfen adresinizi yazın.</div>
+            </div>
+        </div>
+        <div class="co-block">
+            <h3 class="co-title">Ödeme</h3>
+            <div class="choice-options">
+                <label class="choice-option">
+                    <input type="radio" name="payment" value="Nakit" checked>
+                    <span class="box">Nakit<small>Teslimatta</small></span>
+                </label>
+                <label class="choice-option">
+                    <input type="radio" name="payment" value="Kart">
+                    <span class="box">Kart<small>Teslimatta</small></span>
+                </label>
+                <label class="choice-option wide">
+                    <input type="radio" name="payment" value="IBAN / Havale">
+                    <span class="box">IBAN / Havale<small>Önceden ödeme</small></span>
+                </label>
+            </div>
+            <div class="iban-box hidden" id="ibanBox">
+                <div class="holder">Hesap Sahibi<b>Automan Otomotiv İnşaat</b></div>
+                <div class="iban-row">
+                    <div class="iban-num" id="ibanText" onclick="copyIban()" role="button" tabindex="0" title="Kopyalamak için dokunun">TR78 0020 5000 0988 6443 8000 01</div>
+                    <button type="button" class="copy-btn" id="copyBtn" onclick="copyIban()">Kopyala</button>
+                </div>
+                <div class="iban-hint">Ödemeyi yaptıktan sonra dekontu WhatsApp'tan gönderin.</div>
+            </div>
+        </div>
+    </div>
+    <div class="sheet-body sent-body" id="sentBody">
+        <div class="sent-check" aria-hidden="true">✓</div>
+        <h3>Siparişin WhatsApp'a aktarıldı</h3>
+        <p>WhatsApp'ta açılan mesajda <b>Gönder</b>'e basmayı unutma. Siparişini aldığımızda sana yazacağız.</p>
+        <div class="sent-summary" id="sentSummary"></div>
+        <button type="button" class="order-btn" onclick="reopenWhatsApp()">WhatsApp'ı tekrar aç</button>
+        <button type="button" class="sent-new" onclick="closeSheet()">Yeni sipariş başlat</button>
+    </div>
     <div class="sheet-foot">
-        <div class="sheet-total"><span>Toplam</span><b id="sheetTotal">0 ₺</b></div>
+        <div class="sheet-total"><span id="sheetTotalLabel">Toplam</span><b id="sheetTotal">0 ₺</b></div>
+        <button type="button" class="order-btn dark" id="nextBtn" onclick="goCheckout()">Devam Et ›</button>
         <button type="button" class="order-btn" id="sendBtn" onclick="sendWhatsApp()">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.23-4.25 9.46-9.47 9.46zm8.06-17.53A11.32 11.32 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2.01.52 3.97 1.52 5.69L.55 23.6l6.04-1.58a11.37 11.37 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
             WhatsApp'tan Sipariş Ver
@@ -814,6 +1066,7 @@
         let newVal = currentVal + delta;
         if(newVal < 0) newVal = 0;
         input.value = newVal;
+        if(delta > 0 && !document.body.classList.contains('sheet-open')) { nudgeArmed = true; toast(input.dataset.name + ' sepete eklendi'); }
         input.closest('.item-row').classList.toggle('active', newVal > 0);
         let opts = document.querySelector(`.item-options[data-for="${id}"]`);
         if(opts) opts.classList.toggle('hidden', newVal === 0);
@@ -871,8 +1124,10 @@
 
         let btn = document.getElementById('addSandwichBtn');
         btn.innerText = 'Eklendi ✓';
+        nudgeArmed = true;
+        toast('Sepete eklendi');
         btn.classList.add('done');
-        setTimeout(() => { btn.innerText = '+ Bu Sandviçi Ekle'; btn.classList.remove('done'); }, 1400);
+        setTimeout(() => { btn.innerText = '+ Sepete Ekle'; btn.classList.remove('done'); }, 1400);
 
         updateSandwichSummary();
         renderCart();
@@ -902,6 +1157,8 @@
         document.querySelectorAll('.sweet-opt:checked').forEach(cb => cb.checked = false);
         let btn = document.getElementById('addSweetBtn');
         btn.innerText = 'Eklendi ✓';
+        nudgeArmed = true;
+        toast('Sepete eklendi');
         btn.classList.add('done');
         setTimeout(() => { btn.innerText = '+ Tatlı Sandviç Ekle'; btn.classList.remove('done'); }, 1400);
 
@@ -937,6 +1194,8 @@
         document.getElementById('sausageError').classList.remove('show');
         let btn = document.getElementById('addSausageBtn');
         btn.innerText = 'Eklendi ✓';
+        nudgeArmed = true;
+        toast('Sepete eklendi');
         btn.classList.add('done');
         setTimeout(() => { btn.innerText = '+ Sosisli Ekle'; btn.classList.remove('done'); }, 1400);
 
@@ -993,6 +1252,58 @@
         return lastFee;
     }
 
+    // ---- Menüler: sepetteki ürünlerden otomatik eşleşir, indirim olarak düşülür ----
+    const CAN_DRINKS = ['kutu_kola', 'fanta', 'fuse_tea'];
+    const MENUS = {
+        eksi:     { name: 'Ekşi Mayalı Menü',        save: 20 }, // 240 + 100 → 320
+        tam:      { name: 'Tam Buğday Menü',         save: 20 }, // 240 + 100 → 320
+        baget:    { name: "2'li Baget Menü",         save: 20 }, // 2×200 + 2×100 → 580
+        ton:      { name: 'Ton Balıklı Menü',        save: 10 }, // 300 + 60 → 350
+        sosKola:  { name: "4'lü Sosisli Menü",       save: 20 }, // 4×95 + 2×60 → 480
+        sosAyran: { name: "4'lü Sosisli Ayran Menü", save: 20 }  // 4×95 + 2×45 → 450
+    };
+    let lastMenus = [];
+    let lastLeft = null;          // menüye tamamlanmayı bekleyen ürünler
+    let lastMenuCounts = {};
+    let lastDiscount = 0;
+
+    function qtyOf(id) { return parseInt(document.getElementById(id).value) || 0; }
+    function countBread(items, name) { return items.filter(s => s.bread === name).reduce((n, s) => n + s.qty, 0); }
+
+    function matchMenus() {
+        let cans = CAN_DRINKS.reduce((n, id) => n + qtyOf(id), 0);
+        let sise = qtyOf('sise_kola');
+        let ayran = qtyOf('ayran_buyuk');
+        let n = {};
+
+        n.eksi = Math.min(countBread(cart, 'Ekşi Mayalı Ekmek'), cans); cans -= n.eksi;
+        n.tam = Math.min(countBread(cart, 'Tam Buğday Ekmek'), cans); cans -= n.tam;
+        n.baget = Math.min(Math.floor(countBread(cart, 'Baget Ekmek') / 2), Math.floor(cans / 2));
+
+        let groups = Math.floor(countBread(sausageCart, 'Sosisli') / 4);
+        n.sosAyran = Math.min(groups, Math.floor(ayran / 2)); groups -= n.sosAyran;
+        n.ton = Math.min(qtyOf('ton_balikli'), sise); sise -= n.ton;
+        n.sosKola = Math.min(groups, Math.floor(sise / 2));
+        lastLeft = {
+            eksi: countBread(cart, 'Ekşi Mayalı Ekmek') - n.eksi,
+            tam: countBread(cart, 'Tam Buğday Ekmek') - n.tam,
+            bagetPairs: Math.floor(countBread(cart, 'Baget Ekmek') / 2) - n.baget,
+            cans: cans - n.baget * 2,
+            ton: qtyOf('ton_balikli') - n.ton,
+            sise: sise - n.sosKola * 2,
+            ayran: ayran - n.sosAyran * 2,
+            sosGroups: groups - n.sosKola
+        };
+        lastMenuCounts = n;
+
+        lastMenus = Object.keys(MENUS).filter(k => n[k] > 0)
+            .map(k => ({ name: MENUS[k].name, qty: n[k], save: MENUS[k].save * n[k] }));
+        lastDiscount = lastMenus.reduce((t, m) => t + m.save, 0);
+        document.querySelectorAll('.menu-item').forEach(el =>
+            el.classList.toggle('on', n[el.dataset.menu] > 0));
+        return lastDiscount;
+    }
+
     function calculateTotal() {
         let total = 0;
 
@@ -1007,6 +1318,11 @@
             }
         });
 
+        total -= matchMenus();
+        updateFreeBar(total);
+        celebrateMenus();
+        refreshNudge();
+
         // Teslimat ücreti sadece sepette ürün varken eklenir
         total += deliveryFee(total);
 
@@ -1018,9 +1334,288 @@
     // ---- Sepet paneli ----
     let lastCount = 0;
 
-    function openSheet() { document.body.classList.add('sheet-open'); }
-    function closeSheet() { document.body.classList.remove('sheet-open'); }
+    function setSheetStep(step2) {
+        document.body.classList.toggle('sheet-step2', step2);
+        document.getElementById('sheetTitle').textContent = step2 ? 'Bilgiler ve Teslimat' : 'Sepetim';
+        document.getElementById('sheetTotalLabel').textContent = step2 ? 'Ödenecek toplam' : 'Toplam';
+    }
+    function openSheet() {
+        document.body.classList.remove('sheet-done');
+        setSheetStep(false);
+        hideNudge();
+        document.body.classList.add('sheet-open');
+    }
+    function closeSheet() { document.body.classList.remove('sheet-open', 'sheet-done'); }
+    function backToCart() { setSheetStep(false); document.getElementById('sheetBody').scrollTop = 0; }
     document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
+
+    function goCheckout() {
+        if(hasUnsavedItem() || isCartEmpty()) return;
+        setSheetStep(true);
+        document.getElementById('checkoutBody').scrollTop = 0;
+    }
+
+    function isCartEmpty() {
+        let hasProducts = Array.from(document.querySelectorAll('.product-qty')).some(p => parseInt(p.value) > 0);
+        return cart.length === 0 && sausageCart.length === 0 && sweetCart.length === 0 && !hasProducts;
+    }
+
+    // Seçilmiş ama sepete eklenmemiş ürün varsa paneli kapatıp o bölüme götürür
+    function hasUnsavedItem() {
+        let warn = (errId, btnId, text) => {
+            closeSheet();
+            let err = document.getElementById(errId);
+            if(text) err.textContent = text;
+            err.classList.add('show');
+            showTab(document.getElementById(btnId).closest('section').id);
+            document.getElementById(btnId).scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return true;
+        };
+        if(currentSandwich().ingredients.length > 0) return warn('builderError', 'addSandwichBtn');
+        if(currentSausage().dirty) return warn('sausageError', 'addSausageBtn');
+        if(selectedSweet().length > 0) return warn('sweetError', 'addSweetBtn',
+            'Seçtiğin tatlı sandviçi henüz eklemedin. "Tatlı Sandviç Ekle"ye bas ya da seçimleri kaldır.');
+        return false;
+    }
+
+    // ---- Kategori sekmeleri: aynı anda sadece seçili kategori görünür ----
+    const catNav = document.getElementById('catNav');
+    const catLinks = Array.from(catNav.querySelectorAll('a'));
+
+    function showTab(id) {
+        catLinks.forEach(a => {
+            let on = a.getAttribute('href') === '#' + id;
+            a.setAttribute('role', 'tab');
+            a.setAttribute('aria-selected', on);
+            a.classList.toggle('active', on);
+            document.querySelector(a.getAttribute('href')).classList.toggle('tab-hidden', !on);
+            if(on) catNav.scrollTo({ left: a.offsetLeft - catNav.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+        });
+        // Sayfa aşağıdaysa yeni kategoriyi en baştan göster
+        let header = document.querySelector(".header");
+        let navTop = header.offsetTop + header.offsetHeight;
+        if(window.scrollY > navTop) window.scrollTo({ top: navTop });
+    }
+
+    catLinks.forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        showTab(a.getAttribute('href').slice(1));
+    }));
+
+    // Menü kartına dokununca ilgili kategoriye git
+    document.querySelectorAll('.menu-item[data-tab]').forEach(el => {
+        let go = () => startMenu(el.dataset.menu, el.dataset.tab);
+        el.addEventListener('click', go);
+        el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+
+    // Menüye dokununca: sabit menüler doğrudan sepete, diğerlerinde hazırlık + yönlendirme
+    function startMenu(key, tab) {
+        if(key === 'ton') {
+            changeQty('ton_balikli', 1);
+            changeQty('sise_kola', 1);
+            return;
+        }
+        showTab(tab);
+        if(key === 'sosKola' || key === 'sosAyran') {
+            let drink = key === 'sosKola' ? 'sise_kola' : 'ayran_buyuk';
+            changeQty(drink, 2);
+            document.querySelector('input[name="sausage"][value="Sosisli"]').checked = true;
+            showNudge({ key: 'info', text: `2 ${document.getElementById(drink).dataset.name} eklendi<small>Şimdi 4 sosisli ekle, soslarını seç. Menü fiyatı kendiliğinden uygulanır.</small>`, actions: [] }, 7000);
+            return;
+        }
+        let bread = { eksi: 'Ekşi Mayalı Ekmek', tam: 'Tam Buğday Ekmek', baget: 'Baget Ekmek' }[key];
+        document.querySelector(`input[name="bread"][value="${bread}"]`).checked = true;
+        updateSandwichSummary();
+        showNudge({ key: 'info', text: key === 'baget'
+            ? "2'li Baget Menü<small>İki baget sandviç hazırlayıp sepete ekle; ardından kutu içeceklerini tek dokunuşla seçeceksin.</small>"
+            : `${MENUS[key].name}<small>Ekmeğin seçildi. Malzemelerini seçip sepete ekle; ardından kutu içeceğini tek dokunuşla seçeceksin.</small>`,
+            actions: [] }, 7000);
+    }
+
+    // ---- Menü önerileri ----
+    let nudgeArmed = false;      // sadece ürün eklenince öneri açılır
+    let nudgeKey = '';
+    let nudgeDismissed = '';
+    let nudgeTimer;
+
+    function computeNudge() {
+        let L = lastLeft;
+        if(!L) return null;
+        let cans = need => [['kutu_kola', 'Kola'], ['fanta', 'Fanta'], ['fuse_tea', 'Fuse Tea']]
+            .map(([id, label]) => ({ label: (need > 1 ? need + ' ' : '+ ') + label, fn: () => changeQty(id, need) }));
+        if(L.eksi > 0 || L.tam > 0) {
+            let name = L.eksi > 0 ? 'Ekşi Mayalı' : 'Tam Buğday';
+            return { key: 'can:' + L.eksi + ':' + L.tam, text: `Kutu içecek ekle, ${name} Menü olsun<small>Menü fiyatı 320 ₺ · 20 ₺ kazanırsın</small>`, actions: cans(1) };
+        }
+        if(L.bagetPairs > 0) {
+            let need = Math.max(1, 2 - L.cans);
+            return { key: 'baget:' + L.bagetPairs, text: `${need} kutu içecek ekle, 2'li Baget Menü olsun<small>Menü fiyatı 580 ₺ · 20 ₺ kazanırsın</small>`, actions: cans(need) };
+        }
+        if(L.ton > 0) {
+            return { key: 'ton:' + L.ton, text: 'Şişe Kola ekle, Ton Balıklı Menü olsun<small>Menü fiyatı 350 ₺ · 10 ₺ kazanırsın</small>',
+                actions: [{ label: '+ Şişe Kola', fn: () => changeQty('sise_kola', 1) }] };
+        }
+        if(L.sosGroups > 0) {
+            let k = Math.max(1, 2 - L.sise), a = Math.max(1, 2 - L.ayran);
+            return { key: 'sos:' + L.sosGroups, text: "İçecek ekle, 4'lü Sosisli Menü olsun<small>20 ₺ kazanırsın</small>",
+                actions: [{ label: k + ' Şişe Kola', fn: () => changeQty('sise_kola', k) },
+                          { label: a + ' Büyük Ayran', fn: () => changeQty('ayran_buyuk', a) }] };
+        }
+        return null;
+    }
+
+    function showNudge(nd, autoHideMs) {
+        let box = document.getElementById('nudge');
+        document.getElementById('nudgeText').innerHTML = nd.text;
+        let acts = document.getElementById('nudgeActions');
+        acts.innerHTML = '';
+        (nd.actions || []).forEach(a => {
+            let b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = a.label;
+            b.onclick = () => { hideNudge(); a.fn(); };
+            acts.appendChild(b);
+        });
+        nudgeKey = nd.key;
+        nudgeArmed = false;
+        box.classList.add('show');
+        clearTimeout(nudgeTimer);
+        nudgeTimer = setTimeout(() => hideNudge(), autoHideMs || 9000);
+    }
+
+    function hideNudge(dismissed) {
+        if(dismissed) nudgeDismissed = nudgeKey;
+        nudgeKey = '';
+        document.getElementById('nudge').classList.remove('show');
+    }
+
+    function refreshNudge() {
+        let nd = computeNudge();
+        if(!nd) {
+            if(nudgeKey && nudgeKey !== 'info') hideNudge();
+            nudgeArmed = false;
+            return;
+        }
+        if(nd.key === nudgeDismissed) { nudgeArmed = false; return; }
+        if(nudgeArmed || (nudgeKey && nudgeKey !== 'info')) showNudge(nd);
+    }
+
+    // Yeni bir menü tamamlanınca kutla
+    let prevMenuCounts = null;
+    function celebrateMenus() {
+        let now = Object.assign({}, lastMenuCounts);
+        if(prevMenuCounts) {
+            let k = Object.keys(MENUS).find(k => (now[k] || 0) > (prevMenuCounts[k] || 0));
+            if(k) toast(`🎉 ${MENUS[k].name} oldu, ${MENUS[k].save} ₺ kazandın`, true);
+        }
+        prevMenuCounts = now;
+    }
+
+    // ---- Ücretsiz teslimat ilerlemesi ----
+    function updateFreeBar(subtotal) {
+        let bar = document.getElementById('freeBar');
+        let delivery = document.querySelector('input[name="delivery"]:checked').value;
+        let show = subtotal > 0 && delivery !== 'Masaya Servis';
+        bar.classList.toggle('hidden', !show);
+        if(show) {
+            let left = FREE_DELIVERY_FROM - subtotal;
+            bar.classList.toggle('done', left <= 0);
+            document.getElementById('freeText').innerHTML = left > 0
+                ? `Adrese teslim için <b>${left} ₺</b> daha ekle, teslimat ücretsiz olsun`
+                : '✓ Adrese teslim ücretsiz';
+            document.getElementById('freeFill').style.width = Math.min(100, subtotal / FREE_DELIVERY_FROM * 100) + '%';
+        }
+        updateBarHeight();
+    }
+    function updateBarHeight() {
+        document.documentElement.style.setProperty('--bar-h', document.querySelector('.bottom-bar').offsetHeight + 'px');
+    }
+    window.addEventListener('resize', updateBarHeight);
+
+    // ---- Çalışma saatleri ----
+    const OPEN_HOURS = { open: '09:00', close: '21:00' };
+    function toMinutes(t) { let [h, m] = t.split(':').map(Number); return h * 60 + m; }
+    function isOpenNow(d) {
+        d = d || new Date();
+        let now = d.getHours() * 60 + d.getMinutes();
+        let o = toMinutes(OPEN_HOURS.open), c = toMinutes(OPEN_HOURS.close);
+        return o < c ? (now >= o && now < c) : (now >= o || now < c);   // gece yarısını geçen saatler
+    }
+    function updateOpenStatus() {
+        let el = document.getElementById('openStatus');
+        let open = isOpenNow();
+        el.classList.toggle('closed', !open);
+        el.innerHTML = open ? `<b>Açık</b> · Kapanış ${OPEN_HOURS.close}` : `<b>Kapalı</b> · Açılış ${OPEN_HOURS.open}`;
+    }
+    updateOpenStatus();
+    setInterval(updateOpenStatus, 60000);
+
+    // ---- Telefon: 05xx xxx xx xx biçimi ----
+    function phoneDigits(v) {
+        let d = (v || '').replace(/\D/g, '');
+        if(d.startsWith('90')) d = d.slice(2);
+        if(d.startsWith('5')) d = '0' + d;
+        return d.slice(0, 11);
+    }
+    function formatPhone(v) {
+        let d = phoneDigits(v);
+        return [d.slice(0, 4), d.slice(4, 7), d.slice(7, 9), d.slice(9, 11)].filter(Boolean).join(' ');
+    }
+    function isValidPhone(v) { return /^05\d{9}$/.test(phoneDigits(v)); }
+    document.getElementById('customerPhone').addEventListener('input', e => {
+        let atEnd = e.target.selectionStart === e.target.value.length;
+        let f = formatPhone(e.target.value);
+        if(f !== e.target.value && atEnd) e.target.value = f;
+    });
+    document.getElementById('customerPhone').addEventListener('blur', e => { e.target.value = formatPhone(e.target.value); });
+
+    showTab('sec-menu');
+
+    // Sekme çubuğunun sonuna gelince sağdaki solmayı kaldır
+    function updateNavFade() {
+        catNav.classList.toggle('at-end', catNav.scrollLeft + catNav.clientWidth >= catNav.scrollWidth - 4);
+    }
+    catNav.addEventListener('scroll', updateNavFade, { passive: true });
+    window.addEventListener('resize', updateNavFade);
+    updateNavFade();
+
+    // Sekmelerde o kategoriden sepetteki ürün sayısı
+    function updateTabCounts() {
+        let sum = items => items.reduce((n, s) => n + s.qty, 0);
+        let prodSum = sec => Array.from(document.querySelectorAll('#' + sec + ' .product-qty'))
+            .reduce((n, p) => n + (parseInt(p.value) || 0), 0);
+        let counts = {
+            'sec-menu': lastMenus.reduce((n, m) => n + m.qty, 0),
+            'sec-yarat': sum(cart),
+            'sec-hazir': prodSum('sec-hazir'),
+            'sec-sosisli': sum(sausageCart),
+            'sec-tatli': sum(sweetCart),
+            'sec-icecek': prodSum('sec-icecek')
+        };
+        catLinks.forEach(a => {
+            let n = counts[a.getAttribute('href').slice(1)] || 0;
+            let el = a.querySelector('.tab-count');
+            el.textContent = n;
+            el.hidden = n === 0;
+        });
+    }
+    window.tabsReady = true;
+    updateTabCounts();
+
+    // Kısa "sepete eklendi" bildirimi + sepet butonu sallanır
+    let toastTimer;
+    function toast(text, plain) {
+        let el = document.getElementById('toast');
+        el.textContent = (plain ? '' : '✓ ') + text;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
+        let btn = document.querySelector('.bottom-bar .order-btn');
+        btn.classList.remove('shake');
+        void btn.offsetWidth;
+        btn.classList.add('shake');
+    }
 
     function sheetRow(name, desc, qty, unitPrice, onMinus, onPlus, onRemove) {
         let row = document.createElement('div');
@@ -1086,6 +1681,21 @@
             });
         }
 
+        if(lastMenus.length > 0) {
+            let label = document.createElement('div');
+            label.className = 'group-label';
+            label.textContent = 'Menü indirimi';
+            body.appendChild(label);
+            lastMenus.forEach(m => {
+                let row = document.createElement('div');
+                row.className = 'sheet-discount';
+                row.innerHTML = '<span></span><span></span>';
+                row.children[0].textContent = (m.qty > 1 ? m.qty + ' × ' : '') + m.name;
+                row.children[1].textContent = '−' + m.save + ' ₺';
+                body.appendChild(row);
+            });
+        }
+
         if(count === 0) {
             let empty = document.createElement('div');
             empty.className = 'sheet-empty';
@@ -1103,6 +1713,8 @@
 
         document.getElementById('sheetTotal').textContent = total + ' ₺';
         document.getElementById('sendBtn').disabled = count === 0;
+        document.getElementById('nextBtn').disabled = count === 0;
+        if(count === 0 && document.body.classList.contains('sheet-step2')) setSheetStep(false);
         document.getElementById('barCount').textContent = count === 0 ? 'boş' : count + ' ürün';
         let badge = document.getElementById('barBadge');
         badge.textContent = count;
@@ -1112,6 +1724,7 @@
             badge.classList.add('bump');
         }
         lastCount = count;
+        if(window.tabsReady) updateTabCounts();
     }
 
     function updateSandwichSummary() {
@@ -1183,41 +1796,23 @@
         let payment = document.querySelector('input[name="payment"]:checked').value;
         let isDelivery = delivery === 'Adrese Teslim';
 
-        // Hata varsa ilgili alan görünsün diye paneli kapat
-        closeSheet();
+        if(hasUnsavedItem() || isCartEmpty()) return;
 
+        // Bilgi eksikse panel açık kalır, ilgili alana kaydırılır
         if(name === "") return showError(nameInput, 'nameError');
-        if(isDelivery && phoneNo === "") return showError(phoneInput, 'phoneError');
+        let phoneErr = document.getElementById('phoneError');
+        if(isDelivery && phoneNo === "") {
+            phoneErr.textContent = 'Adrese teslimat için telefon numaranızı yazın.';
+            return showError(phoneInput, 'phoneError');
+        }
+        if(phoneNo !== "" && !isValidPhone(phoneNo)) {
+            phoneErr.textContent = 'Telefon numarası 05xx xxx xx xx biçiminde, 11 haneli olmalı.';
+            return showError(phoneInput, 'phoneError');
+        }
+        if(phoneNo !== "") phoneNo = phoneInput.value = formatPhone(phoneNo);
         if(isDelivery && address === "") return showError(addressInput, 'addressError');
-        // Malzeme seçilmiş ama sepete eklenmemiş sandviç varsa uyar
-        if(currentSandwich().ingredients.length > 0) {
-            let err = document.getElementById('builderError');
-            err.classList.add('show');
-            document.getElementById('addSandwichBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return;
-        }
 
-        // Seçilmiş ama eklenmemiş sosisli varsa uyar
-        if(currentSausage().dirty) {
-            document.getElementById('sausageError').classList.add('show');
-            document.getElementById('addSausageBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return;
-        }
-
-        // İçerik seçilmiş ama eklenmemiş tatlı sandviç varsa uyar
-        if(selectedSweet().length > 0) {
-            let err = document.getElementById('sweetError');
-            err.textContent = 'Seçtiğin tatlı sandviçi henüz eklemedin. "Tatlı Sandviç Ekle"ye bas ya da seçimleri kaldır.';
-            err.classList.add('show');
-            document.getElementById('addSweetBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return;
-        }
-
-        let hasProducts = Array.from(document.querySelectorAll('.product-qty')).some(p => parseInt(p.value) > 0);
-        if(cart.length === 0 && sausageCart.length === 0 && sweetCart.length === 0 && !hasProducts) {
-            alert("Sepetin boş. Lütfen en az bir sandviç veya ürün ekle.");
-            return;
-        }
+        if(!isOpenNow() && !confirm(`Şu an kapalıyız (açılış ${OPEN_HOURS.open}). Siparişini yine de gönderebilirsin, açılışta hazırlarız. Gönderilsin mi?`)) return;
 
         let message = `*YENİ SİPARİŞ*\n*Müşteri:* ${name}\n`;
         if(phoneNo !== "") message += `*Telefon:* ${phoneNo}\n`;
@@ -1265,6 +1860,12 @@
         });
         if(hasOtherItems) message += `\n`;
 
+        if(lastMenus.length > 0) {
+            message += `🎁 *Menüler:*\n`;
+            lastMenus.forEach(m => message += `- ${m.qty}x ${m.name} (−${m.save} ₺)\n`);
+            message += `*Menü indirimi:* −${lastDiscount} ₺\n\n`;
+        }
+
         let note = document.getElementById('orderNote').value.trim();
         if(note !== "") {
             message += `📝 *Not:* ${note}\n\n`;
@@ -1280,6 +1881,45 @@
         saveInfo({ name: name, phone: phoneNo, address: address, delivery: delivery, payment: payment });
 
         window.open(whatsappURL, '_blank');
+
+        lastOrderURL = whatsappURL;
+        resetOrder();
+        showSent(total, delivery, paymentText);
+    }
+
+    // ---- Sipariş gönderildi ----
+    let lastOrderURL = '';
+
+    function reopenWhatsApp() { if(lastOrderURL) window.open(lastOrderURL, '_blank'); }
+
+    function showSent(total, delivery, paymentText) {
+        let sum = document.getElementById('sentSummary');
+        sum.innerHTML = '';
+        [['Teslimat', delivery], ['Ödeme', paymentText], ['Toplam', total + ' ₺']].forEach(([k, v]) => {
+            let row = document.createElement('div');
+            row.innerHTML = '<span></span><b></b>';
+            row.children[0].textContent = k;
+            row.children[1].textContent = v;
+            sum.appendChild(row);
+        });
+        document.getElementById('sheetTitle').textContent = 'Sipariş hazır';
+        document.body.classList.add('sheet-done');
+        document.getElementById('sentBody').scrollTop = 0;
+    }
+
+    // Gönderilen siparişi sepetten temizle; müşteri bilgileri kalır
+    function resetOrder() {
+        cart.length = 0;
+        sausageCart.length = 0;
+        sweetCart.length = 0;
+        document.querySelectorAll('.product-qty').forEach(p => {
+            p.value = 0;
+            p.closest('.item-row').classList.remove('active');
+        });
+        document.getElementById('orderNote').value = '';
+        hideNudge();
+        renderCart();
+        calculateTotal();
     }
 
     // ---- Müşteri bilgilerini bu cihazda hatırla ----
@@ -1303,7 +1943,7 @@
             let info = JSON.parse(localStorage.getItem(INFO_KEY) || 'null');
             if(!info) return;
             document.getElementById('customerName').value = info.name || '';
-            document.getElementById('customerPhone').value = info.phone || '';
+            document.getElementById('customerPhone').value = formatPhone(info.phone || '');
             document.getElementById('customerAddress').value = info.address || '';
             ['delivery', 'payment'].forEach(group => {
                 let radio = Array.from(document.querySelectorAll(`input[name="${group}"]`)).find(r => r.value === info[group]);
