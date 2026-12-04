@@ -1534,7 +1534,7 @@
     window.addEventListener('resize', updateBarHeight);
 
     // ---- Çalışma saatleri ----
-    const OPEN_HOURS = { open: '09:00', close: '21:00' };
+    const OPEN_HOURS = { open: '08:00', close: '00:00' };   // kapanış gece yarısı
     function toMinutes(t) { let [h, m] = t.split(':').map(Number); return h * 60 + m; }
     function isOpenNow(d) {
         d = d || new Date();
