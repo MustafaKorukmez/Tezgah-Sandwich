@@ -1536,19 +1536,33 @@
     window.addEventListener('resize', updateBarHeight);
 
     // ---- Çalışma saatleri ----
-    const OPEN_HOURS = { open: '08:00', close: '00:00' };   // kapanış gece yarısı
+    // Hafta içi ve cumartesi 08:00–00:00, pazar 10:00–17:00 ("00:00" kapanış = gece yarısı)
+    const WEEK_HOURS = { open: '08:00', close: '00:00' };
+    const SUNDAY_HOURS = { open: '10:00', close: '17:00' };
+    function hoursFor(d) { return d.getDay() === 0 ? SUNDAY_HOURS : WEEK_HOURS; }
     function toMinutes(t) { let [h, m] = t.split(':').map(Number); return h * 60 + m; }
+    function closeMinutes(h) { let c = toMinutes(h.close); return c === 0 ? 24 * 60 : c; }
     function isOpenNow(d) {
         d = d || new Date();
+        let h = hoursFor(d);
         let now = d.getHours() * 60 + d.getMinutes();
-        let o = toMinutes(OPEN_HOURS.open), c = toMinutes(OPEN_HOURS.close);
-        return o < c ? (now >= o && now < c) : (now >= o || now < c);   // gece yarısını geçen saatler
+        return now >= toMinutes(h.open) && now < closeMinutes(h);
+    }
+    // Kapalıyken bir sonraki açılış: bugün daha açılmadıysa bugün, yoksa yarın
+    function nextOpening(d) {
+        d = d || new Date();
+        let now = d.getHours() * 60 + d.getMinutes();
+        let today = hoursFor(d);
+        if(now < toMinutes(today.open)) return today.open;
+        let tomorrow = new Date(d); tomorrow.setDate(d.getDate() + 1);
+        return 'yarın ' + hoursFor(tomorrow).open;
     }
     function updateOpenStatus() {
         let el = document.getElementById('openStatus');
-        let open = isOpenNow();
+        let d = new Date();
+        let open = isOpenNow(d);
         el.classList.toggle('closed', !open);
-        el.innerHTML = open ? `<b>Açık</b> · Kapanış ${OPEN_HOURS.close}` : `<b>Kapalı</b> · Açılış ${OPEN_HOURS.open}`;
+        el.innerHTML = open ? `<b>Açık</b> · Kapanış ${hoursFor(d).close}` : `<b>Kapalı</b> · Açılış ${nextOpening(d)}`;
     }
     updateOpenStatus();
     setInterval(updateOpenStatus, 60000);
@@ -1814,7 +1828,7 @@
         if(phoneNo !== "") phoneNo = phoneInput.value = formatPhone(phoneNo);
         if(isDelivery && address === "") return showError(addressInput, 'addressError');
 
-        if(!isOpenNow() && !confirm(`Şu an kapalıyız (açılış ${OPEN_HOURS.open}). Siparişini yine de gönderebilirsin, açılışta hazırlarız. Gönderilsin mi?`)) return;
+        if(!isOpenNow() && !confirm(`Şu an kapalıyız (açılış ${nextOpening()}). Siparişini yine de gönderebilirsin, açılışta hazırlarız. Gönderilsin mi?`)) return;
 
         let message = `*YENİ SİPARİŞ*\n*Müşteri:* ${name}\n`;
         if(phoneNo !== "") message += `*Telefon:* ${phoneNo}\n`;
